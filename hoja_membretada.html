@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hoja Membretada - PIRÁMIDE EJECUTORES</title>
+
+<!-- Tipografías de marca -->
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    /* Paleta de marca */
+    --brand-black: #000000; /* RGB 0,0,0 */
+    --brand-gold:  #d6ad6b; /* RGB 214,173,107 */
+    --brand-brown: #90662c; /* RGB 144,102,44 */
+
+    /* Derivados de interfaz */
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --paper: #ffffff;
+  }
+
+  /* Configuración de impresión A4 */
+  @page{
+    size: A4;
+    margin: 0; /* manejamos márgenes manualmente */
+  }
+
+  html, body{
+    height: 100%;
+    margin: 0;
+    background: #e9ecef;
+  }
+
+  /* Lienzo A4 centrado también en pantalla */
+  .page{
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  }
+
+  /* Zonas fijas */
+  header.letterhead{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 38mm; /* alto del encabezado */
+  }
+  footer.letterfoot{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 14mm; /* alto del pie */
+  }
+
+  /* Área de contenido con márgenes reales en mm */
+  main.content{
+    position: relative;
+    padding: calc(38mm + 12mm) 22mm calc(14mm + 10mm) 22mm; /* top/right/bottom/left */
+    color: var(--ink);
+    font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 11.25pt;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3{
+    font-family: "Oswald", system-ui, sans-serif;
+    margin: 0 0 4mm 0;
+    line-height: 1.1;
+    color: var(--brand-black);
+  }
+  h1{ font-weight: 400; font-size: 18pt; letter-spacing: .5px; }
+  h2{ font-weight: 400; font-size: 14.5pt; }
+  p{ margin: 0 0 4.5mm 0; }
+  .muted{ color: var(--muted); }
+
+  /* Bloque de datos de destinatario/fecha */
+  .meta{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2mm 6mm;
+    margin-bottom: 10mm;
+    font-size: 10.5pt;
+  }
+  .meta .date{ text-align: right; white-space: nowrap; }
+
+  /* Firma */
+  .signature{ margin-top: 14mm; }
+  .sign-name{
+    font-family: "Oswald", system-ui, sans-serif;
+    font-size: 12.5pt;
+    letter-spacing: .3px;
+  }
+  .sign-role{ font-size: 10pt; color: var(--muted); }
+
+  /* Elementos UX para pantalla (se ocultan al imprimir) */
+  .toolbar{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+  }
+  .btn{
+    border: 0;
+    padding: 10px 14px;
+    font-family: Poppins, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--brand-brown);
+    color: #fff;
+    border-radius: 10px;
+  }
+  .btn.secondary{ background: var(--brand-gold); color: #222; }
+
+  @media print{
+    html, body{ background: transparent; }
+    .page{ box-shadow: none; }
+    .toolbar{ display: none !important; }
+  }
+
+  /* --- Accesorios de diseño dentro del header/footer --- */
+  .brand-block{ position: absolute; inset: 0; }
+  .brand-title{ position: absolute; left: 22mm; bottom: 6mm;
+    color: var(--brand-black);
+  }
+  .brand-title .primary{
+    font-family: "Oswald", system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 20pt;
+    letter-spacing: 1.2px;
+    line-height: 1;
+  }
+  .brand-title .subtitle{
+    display: block;
+    margin-top: 1.4mm;
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 9.8pt;
+    letter-spacing: 3px;
+    color: var(--brand-brown);
+  }
+
+  .foot-wrap{ position:absolute; inset:0; display:grid; grid-template-columns: 2.2fr 1fr 0.9fr 1.4fr; align-items:start; align-content:start; justify-items:start; column-gap: 9mm; row-gap: 0; padding: 1.4mm 8mm 0 8mm; color:#000; font-size:9.2pt; letter-spacing:.2px; text-shadow: none; }
+.foot-wrap .box{ display:grid; grid-template-rows:auto auto; row-gap:.8mm; }
+.foot-wrap .box .label{ margin:0; padding:0; line-height:1; font-weight:700; font-size:9.4pt; }
+.foot-wrap .box .val{ margin:0; padding:0; line-height:1.1; font-weight:400; font-size:9.2pt; }
+.foot-wrap .box .val.nowrap{ white-space: nowrap; }
+.foot-wrap .box .val.wrap{ white-space: normal; word-break: break-word; }
+/* Boxes del pie */
+.foot-wrap .box{ display:grid; grid-template-rows:auto auto; row-gap:.8mm; }
+.foot-wrap .box .label{ margin:0; padding:0; line-height:1; font-weight:700; font-size:9.4pt; }
+.foot-wrap .box .val{ margin:0; padding:0; line-height:1.1; font-weight:400; font-size:9.2pt; }
+  .foot-left{ display: flex; gap: 8mm; align-items: center; }
+  .foot-right{ text-align: right; }
+  .dot{ width: 3mm; height: 3mm; border-radius: 50%; background: var(--brand-brown); display: inline-block; }
+
+  /* Lista de contactos */
+  .contact{ display: inline-grid; grid-auto-flow: column; gap: 5mm; }
+  .contact b{ font-weight: 600; color: var(--brand-black); }
+  /* --- FIX: hacer clickeables los botones sobre el header fijo --- */
+  .toolbar{ position: relative; z-index: 9999; }
+  .page{ position: relative; z-index: 1; }
+  header.letterhead, footer.letterfoot{ z-index: 0; pointer-events: none; }
+  header.letterhead .brand-block, header.letterhead .brand-title,
+  footer.letterfoot .brand-block, footer.letterfoot .foot-wrap{ pointer-events: none; }
+  /* Mejora de impresión: fidelidad de color y nitidez */
+  @media print{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .brand-block{ shape-rendering: geometricPrecision; text-rendering: optimizeLegibility; }
+  
+</style>
+</head>
+
+<body>
+  <!-- Controles de pantalla -->
+  <div class="toolbar">
+    <button class="btn" onclick="window.print()">Imprimir</button>
+    <button class="btn secondary" onclick="alert('Reemplaza los textos de contacto y el cuerpo de la carta antes de imprimir.')">Instrucciones</button>
+    
+    
+  </div>
+
+  <!-- Lienzo A4 -->
+  <div class="page">
+
+    <!-- HEADER vectorial -->
+    <header class="letterhead" aria-hidden="true">
+      <!-- SVG a ancho completo con acentos geométricos -->
+      <svg class="brand-block" viewBox="0 0 210 56" width="210mm" height="38mm" preserveAspectRatio="none" role="img">
+        <defs>
+          <!-- Degradé dorado para detalles -->
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d6ad6b"/>
+            <stop offset="100%" stop-color="#90662c"/>
+          </linearGradient>
+
+          <!-- Patrón geométrico sutil como marca de agua -->
+          <pattern id="tilePattern" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+            <polygon points="6,0 12,6 6,12 0,6" fill="none" stroke="#d6ad6b" stroke-opacity=".24" stroke-width=".35"/>
+            <polygon points="6,2 10,6 6,10 2,6" fill="none" stroke="#90662c" stroke-opacity=".22" stroke-width=".25"/>
+          </pattern>
+
+          <!-- Ícono: pirámide en vectores -->
+          <g id="pyramid">
+            <!-- Base -->
+            <polygon points="0,-18 18,14 -18,14" fill="url(#goldGrad)" />
+            <!-- Cara sombra -->
+            <polygon points="0,-18 0,14 -18,14" fill="#000" opacity=".12"/>
+            <!-- Arista superior -->
+            <line x1="0" y1="-18" x2="0" y2="14" stroke="#000" stroke-opacity=".12" stroke-width="0.7"/>
+          </g>
+        </defs>
+
+        <!-- Fondo superior con patrón -->
+        <rect x="0" y="0" width="210" height="56" fill="url(#tilePattern)"></rect>
+
+        <!-- Franja oblicua dorada -->
+        <polygon points="0,0 210,0 210,22 0,36" fill="url(#goldGrad)" opacity=".22"></polygon>
+
+        <!-- Módulo de logo a la derecha como sello -->
+        <!-- Logo se injerta fuera del SVG para evitar deformación por preserveAspectRatio=none -->
+
+        <!-- Línea base sutil separadora -->
+        <line x1="0" y1="54.2" x2="210" y2="52.6" stroke="#90662c" stroke-width="0.8" opacity=".45"></line>
+      </svg>
+
+      <!-- Título de marca (texto real para nitidez en impresión) -->
+      <div class="brand-title">
+        <span class="primary">PIRÁMIDE EJECUTORES E.I.R.L.</span>
+        <span class="subtitle">BIENES · Y · SERVICIOS</span>
+      </div>
+    </header>
+
+    <!-- FOOTER vectorial -->
+    <footer class="letterfoot" aria-hidden="true">
+  <svg class="brand-block" viewBox="0 0 210 14" width="210mm" height="14mm" preserveAspectRatio="none" role="img">
+    <defs>
+      <linearGradient id="goldGradFooter" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#d6ad6b"/>
+        <stop offset="100%" stop-color="#90662c"/>
+      </linearGradient>
+      <!-- Patrón geométrico sutil como en el header -->
+      <pattern id="tileFooterPattern" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+        <polygon points="6,0 12,6 6,12 0,6" fill="none" stroke="#d6ad6b" stroke-opacity=".20" stroke-width=".28"/>
+        <polygon points="6,2 10,6 6,10 2,6" fill="none" stroke="#90662c" stroke-opacity=".18" stroke-width=".22"/>
+      </pattern>
+    </defs>
+    <!-- Fondo con patrón -->
+    <rect x="0" y="0" width="210" height="14" fill="url(#tileFooterPattern)"></rect>
+    <!-- Franja oblicua dorada (estilo header, invertida) -->
+    <polygon points="0,0 210,0 210,10 0,14" fill="url(#goldGradFooter)" opacity=".22"></polygon>
+    <!-- Línea separadora superior -->
+    <line x1="0" y1="1.0" x2="210" y2="1.6" stroke="#90662c" stroke-width="0.6" opacity=".45"></line>
+  </svg>
+
+  <div class="foot-wrap">
+    <div class="box">
+      <div class="label">Dirección:</div>
+      <div class="val wrap">Av. Antonio José de Sucre 195</div>
+    </div>
+    <div class="box">
+      <div class="label">Web:</div>
+      <div class="val nowrap">www.piramideejecutores.com</div>
+    </div>
+    <div class="box">
+      <div class="label">Tel:</div>
+      <div class="val nowrap">932 489 593</div>
+    </div>
+    <div class="box">
+      <div class="label">Email:</div>
+      <div class="val nowrap">ventas@piramideejecutores.com</div>
+    </div>
+  </div>
+</footer>
+
+    <!-- CONTENIDO -->
+    <main class="content" role="main">
+  <!-- área de contenido vacía para impresión en hoja membretada -->
+</main>
+  </div>
+
+
+</body>
+</html>
