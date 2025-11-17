@@ -432,7 +432,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="col-md-4">
           <h5>Contáctanos</h5>
           <p>Av. Antonio Jose de Sucre - 195, Pueblo Libre, Lima</p>
-          <p>Teléfono: +51 952 381 521</p>
+          <p>Teléfono: +51 932 489 593</p>
           <p>
             Email:
             <a href="mailto:ventas@piramideejecutores.com">ventas@piramideejecutores.com</a>
@@ -458,7 +458,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   <!-- Botón de WhatsApp -->
   <a
-    href="https://wa.me/51952381521"
+    href="https://wa.me/51932489593"
     class="whatsapp-btn"
     target="_blank"
     rel="noopener noreferrer"
